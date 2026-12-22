@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.turbo/
+.build/
+*.tsbuildinfo
+.DS_Store
+*.log
+# the real per-install config (the example IS tracked)
+config/skysuit.config.json
+# local runtime state (sessions, memory, action log)
+data/
+# built .app bundles
+skysuit/apps/skysuit-mac/build/
+.yarn/install-state.gz
+.yarn/cache/
+# the screen-mac Swift helper binary is built on demand
+plugins/screen-mac/bin/
+# the camera-mac Swift helper binary is built on demand
+plugins/camera-mac/bin/
+
