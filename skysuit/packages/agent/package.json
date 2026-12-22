@@ -1,0 +1,39 @@
+{
+  "$comment": "@skysuit/agent — the built-in agent harness: the turn loop, context assembly with the clock injected at every wake, tools (see/act/draw/speak/remember/hand off), dated state, triggers and limits, and the tool plugin loader (ToolRegistry / loadToolPlugin on the shared plugin.json manifest).",
+  "name": "@skysuit/agent",
+  "version": "0.2.27",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./mcp": {
+      "types": "./dist/drivers/mcp.d.ts",
+      "default": "./dist/drivers/mcp.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/*.test.ts src/drivers/*.test.ts src/drivers/*/*.test.ts",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@openai/codex": "0.171.0",
+    "@skysuit/contracts": "workspace:*",
+    "@skysuit/plugins": "workspace:*",
+    "@skysuit/wire": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  }
+}
