@@ -1,0 +1,34 @@
+{
+  "$comment": "@skysuit/audio — the multiparty audio pipeline: the AudioCapture/Diarizer seam, whisper ASR engines (whisper-cli + /v1/audio/transcriptions), the dated TranscriptStore and the RoomListener. The Mac app supplies the capture backend.",
+  "name": "@skysuit/audio",
+  "version": "0.2.27",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/*.test.ts",
+    "clean": "rm -rf dist",
+    "listen": "tsx src/listen-cli.ts"
+  },
+  "dependencies": {
+    "@skysuit/config": "workspace:*",
+    "@skysuit/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  }
+}
