@@ -1,0 +1,6 @@
+{
+  "id": "screen-mac",
+  "kind": "driver",
+  "entry": "./index.mjs",
+  "description": "The first real ScreenDriver: ScreenCaptureKit frames + the frontmost app's accessibility tree (AXUIElement) + CGEvent pointer/keyboard input, via a small Swift helper (Screen Recording + Accessibility permissions)."
+}
