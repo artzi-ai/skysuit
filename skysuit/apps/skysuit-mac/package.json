@@ -1,0 +1,12 @@
+{
+  "$comment": "@skysuit/mac — the Skysuit menu-bar app. SwiftPM + a shell script, no .xcodeproj: the box has the Command Line Tools and no Xcode.",
+  "name": "@skysuit/mac",
+  "version": "0.2.32",
+  "private": true,
+  "scripts": {
+    "build": "swift build",
+    "app": "bash Scripts/build-app.sh",
+    "typecheck": "swift build",
+    "clean": "rm -rf .build build"
+  }
+}
