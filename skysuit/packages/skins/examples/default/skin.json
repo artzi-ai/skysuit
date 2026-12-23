@@ -1,0 +1,28 @@
+{
+  "id": "default",
+  "name": "Skysuit default",
+  "version": "0.0.1",
+  "description": "The zero-config skin: quiet ink, one accent, an overlay reticle and a menu-bar dot.",
+  "palette": {
+    "ink": "#f5f7fa",
+    "ink-dim": "#9aa4b2",
+    "accent": "#4da3ff",
+    "accent-soft": "#4da3ff33",
+    "surface": "#12151acc",
+    "danger": "#ff5d5d"
+  },
+  "states": {
+    "idle": { "look": { "bar": "dot", "ink": "var:ink-dim" } },
+    "listening": { "look": { "bar": "wave", "ink": "var:accent" } },
+    "thinking": { "look": { "bar": "spinner", "ink": "var:accent" } },
+    "acting": { "look": { "bar": "reticle", "ink": "var:accent" } }
+  },
+  "actions": [
+    { "id": "wake", "label": "Wake Skysuit", "when": "idle", "run": "agent:wake" },
+    { "id": "stop", "label": "Stop", "when": "acting", "run": "agent:stop" }
+  ],
+  "behaviours": [
+    { "id": "reticle", "description": "A thin ring follows the pointer while the agent is acting.", "params": { "radius": 18, "stroke": 2 } },
+    { "id": "draw-fade", "description": "Annotations fade after the agent settles.", "params": { "afterMs": 4000 } }
+  ]
+}

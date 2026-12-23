@@ -1,0 +1,27 @@
+{
+  "id": "skysuit-demo",
+  "name": "Skysuit demo",
+  "version": "0.0.1",
+  "description": "A louder demo skin: marks are heavier, the label chip is always on — the live-capture-and-interact look.",
+  "palette": {
+    "ink": "#ffffff",
+    "ink-dim": "#c7c9d1",
+    "accent": "#ffb020",
+    "accent-soft": "#ffb02040",
+    "surface": "#000000b3",
+    "danger": "#ff3b30"
+  },
+  "states": {
+    "idle": { "look": { "bar": "pill", "ink": "var:ink" } },
+    "listening": { "look": { "bar": "wave", "ink": "var:accent" } },
+    "thinking": { "look": { "bar": "dots", "ink": "var:accent" } },
+    "acting": { "look": { "bar": "box", "ink": "var:accent" } }
+  },
+  "actions": [
+    { "id": "annotate", "label": "Annotate the target", "run": "tool:draw" },
+    { "id": "click-through", "label": "Hand the click to the app", "run": "tool:act" }
+  ],
+  "behaviours": [
+    { "id": "pulse-on-hit", "description": "A clicked rect pulses once before fading.", "params": { "ms": 250 } }
+  ]
+}
