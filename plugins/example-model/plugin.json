@@ -1,0 +1,6 @@
+{
+  "id": "example-echo",
+  "kind": "model",
+  "entry": "./index.mjs",
+  "description": "An example model plugin — echoes the last message; the shape a model plugin exports."
+}

@@ -1,0 +1,6 @@
+{
+  "id": "example-hello",
+  "kind": "tool",
+  "entry": "./index.mjs",
+  "description": "A placeholder plugin showing the manifest shape every plugin spot reads: plugin.json + an ES module entry."
+}
