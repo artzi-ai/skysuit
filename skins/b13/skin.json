@@ -1,0 +1,46 @@
+{
+  "id": "b13",
+  "name": "B13",
+  "version": "0.0.1",
+  "description": "B13 — the ApolloTV Minecraft robot: an old CRT monitor for a head (beige casing, phosphor-green screen, scanlines, pink power LED) with a girly-computerized voice.",
+  "palette": {
+    "ink": "#d9ffe9",
+    "ink-dim": "#6e9a82",
+    "accent": "#63ffaa",
+    "accent-soft": "#63ffaa33",
+    "surface": "#08130ee6",
+    "danger": "#ff5d7a",
+    "casing": "#c8c0ae",
+    "casing-light": "#eee7d5",
+    "casing-dark": "#777162",
+    "screen": "#07140f",
+    "led": "#ff6ad5"
+  },
+  "states": {
+    "idle": { "look": { "bar": "dot", "ink": "var:ink-dim" } },
+    "listening": { "look": { "wave": "bars", "bar": "wave", "ink": "var:accent" } },
+    "thinking": { "look": { "bar": "spinner", "ink": "var:accent" } },
+    "acting": { "look": { "bar": "reticle", "ink": "var:accent" } }
+  },
+  "actions": [
+    { "id": "wake", "label": "Wake B13", "when": "idle", "run": "agent:wake" },
+    { "id": "stop", "label": "Stop", "when": "acting", "run": "agent:stop" }
+  ],
+  "behaviours": [
+    {
+      "id": "crt-face",
+      "description": "An old CRT monitor for a head: beige casing, dark phosphor screen with scanlines, two glowing eyes and a smile; the mouth becomes the waveform while listening and a turning arc while thinking; a pink power LED on the chin.",
+      "params": { "scanlines": 4, "glow": 0.65 }
+    },
+    {
+      "id": "transcript-ink",
+      "description": "A terminal on a CRT — the live caption types itself out one character at a time.",
+      "params": { "effect": "typewriter", "charMs": 24 }
+    }
+  ],
+  "voice": {
+    "say": "Samantha",
+    "rate": 205,
+    "pitch": 50
+  }
+}

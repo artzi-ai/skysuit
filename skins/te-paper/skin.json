@@ -1,0 +1,91 @@
+{
+  "id": "te-paper",
+  "name": "TE ePaper",
+  "version": "0.0.1",
+  "slot": {
+    "width": "notch"
+  },
+  "face": {
+    "image": "face-idle.png",
+    "states": {
+      "listening": "face-listening.png",
+      "thinking": "face-thinking.png",
+      "acting": "face-acting.png"
+    }
+  },
+  "description": "The Teenage-Engineering device avatar in its ePaper treatment \u2014 a wide-short matte putty shell with a paper-white 1-bit screen (crisp black ink pixels, no glow), a dual bezel, a top-edge thumb roller, a signal-orange key and a two-row pinhole grille.",
+  "palette": {
+    "ink": "#242628",
+    "ink-dim": "#5c5e60",
+    "accent": "#f05824",
+    "accent-soft": "#f0582433",
+    "surface": "#e1e0da",
+    "danger": "#d0452b",
+    "shell": "#e1e0da",
+    "shell-hi": "#f2f1ec",
+    "shell-dark": "#b9b7ae",
+    "bezel": "#cecdc7",
+    "screen": "#d8dbd5",
+    "metal": "#b0b2af",
+    "key": "#f05824"
+  },
+  "states": {
+    "idle": {
+      "look": {
+        "bar": "dot",
+        "ink": "var:ink"
+      }
+    },
+    "listening": {
+      "look": {
+        "wave": "bars",
+        "bar": "wave",
+        "ink": "var:ink"
+      }
+    },
+    "thinking": {
+      "look": {
+        "bar": "spinner",
+        "ink": "var:ink"
+      }
+    },
+    "acting": {
+      "look": {
+        "bar": "reticle",
+        "ink": "var:ink"
+      }
+    }
+  },
+  "actions": [
+    {
+      "id": "wake",
+      "label": "Wake the device",
+      "when": "idle",
+      "run": "agent:wake"
+    },
+    {
+      "id": "stop",
+      "label": "Stop",
+      "when": "acting",
+      "run": "agent:stop"
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "te-paper",
+      "description": "A Teenage-Engineering pocket device in 1-bit ePaper: a wide-short matte putty shell, a paper-white screen with crisp un-antialiased ink pixels \u2014 two pixel eyes with eyebrows at rest, mirrored waveform bars while listening, a twelve-dot spinner ring with a tapering comet tail thinking, a bracket/crosshair reticle acting \u2014 plus a dual bezel, top-edge thumb roller and orange key.",
+      "params": {
+        "cols": 72,
+        "rows": 20
+      }
+    },
+    {
+      "id": "transcript-ink",
+      "description": "The live transcript types itself out, one character at a time \u2014 a terminal under the device.",
+      "params": {
+        "effect": "typewriter",
+        "charMs": 22
+      }
+    }
+  ]
+}

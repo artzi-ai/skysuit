@@ -1,0 +1,29 @@
+{
+  "id": "hal-9000",
+  "name": "HAL 9000",
+  "version": "0.0.1",
+  "description": "A red eye on black — HAL 9000's steady lens: one accent, no clutter.",
+  "palette": {
+    "ink": "#ffe8e8",
+    "ink-dim": "#b88a8a",
+    "accent": "#ff2b2b",
+    "accent-soft": "#ff2b2b40",
+    "surface": "#000000e6",
+    "danger": "#ff453a",
+    "muted-ring": "#9e9e9e"
+  },
+  "states": {
+    "idle": { "look": { "bar": "lens", "ink": "var:ink-dim" } },
+    "listening": { "look": { "wave": "dots", "bar": "pulse", "ink": "var:accent" } },
+    "thinking": { "look": { "bar": "spin", "ink": "var:accent" } },
+    "acting": { "look": { "bar": "lens", "ink": "var:accent" } }
+  },
+  "actions": [
+    { "id": "wake", "label": "Wake HAL", "when": "idle", "run": "agent:wake" },
+    { "id": "stop", "label": "Stop", "when": "acting", "run": "agent:stop" }
+  ],
+  "behaviours": [
+    { "id": "lens-glow", "description": "The eye keeps a soft halo that brightens while listening.", "params": { "radius": 14, "glow": 0.6 } },
+    { "id": "transcript-ink", "description": "The live transcript types itself out, one character at a time — a terminal-reel HAL.", "params": { "effect": "typewriter", "charMs": 26 } }
+  ]
+}

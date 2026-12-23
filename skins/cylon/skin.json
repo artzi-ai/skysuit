@@ -1,0 +1,36 @@
+{
+  "id": "cylon",
+  "name": "Cylon",
+  "version": "0.0.1",
+  "description": "Battlestar Galactica's Cylon — a dark helmet with a horizontal visor slit and one red scanner bar sweeping back and forth.",
+  "palette": {
+    "ink": "#ffe8e8",
+    "ink-dim": "#b08a8a",
+    "accent": "#ff2b2b",
+    "accent-soft": "#ff2b2b40",
+    "surface": "#101014f2",
+    "danger": "#ff453a"
+  },
+  "states": {
+    "idle": { "look": { "bar": "lens", "ink": "var:ink-dim" } },
+    "listening": { "look": { "wave": "line", "bar": "pulse", "ink": "var:accent" } },
+    "thinking": { "look": { "bar": "spin", "ink": "var:accent" } },
+    "acting": { "look": { "bar": "lens", "ink": "var:accent" } }
+  },
+  "actions": [
+    { "id": "wake", "label": "Wake Cylon", "when": "idle", "run": "agent:wake" },
+    { "id": "stop", "label": "Stop", "when": "acting", "run": "agent:stop" }
+  ],
+  "behaviours": [
+    {
+      "id": "cylon-eye",
+      "description": "The Cylon visor: a red scanner bar sweeps left and right across the slit, faster and brighter with the audio level while listening.",
+      "params": { "sweep": 1 }
+    },
+    {
+      "id": "transcript-ink",
+      "description": "The live transcript types itself out, one character at a time.",
+      "params": { "effect": "typewriter", "charMs": 26 }
+    }
+  ]
+}

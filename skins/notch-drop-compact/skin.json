@@ -1,0 +1,88 @@
+{
+  "id": "notch-drop-compact",
+  "name": "Notch Drop Compact",
+  "version": "0.0.1",
+  "slot": {
+    "width": "notch",
+    "span": 1.0
+  },
+  "face": {
+    "image": "face-expanded.png",
+    "idle": "face-compact.png",
+    "idleSpan": 1.077,
+    "expand": false
+  },
+  "description": "The connected-to-notch skin, compact-only: the notch-drop compact tab stays the resting artwork in EVERY state \u2014 it never grows into the expanded teardrop pod \u2014 but it does become active: the eyes and the blue under-lip light brighten with the state and the under-light is the downward-only mic pickup that vibrates with the voice.",
+  "palette": {
+    "ink": "#e0f4ff",
+    "ink-dim": "#6b7c9b",
+    "accent": "#54a5ff",
+    "accent-soft": "#54a5ff33",
+    "surface": "#0a0b0f",
+    "surface-hi": "#1d1f24",
+    "rim": "#555e69",
+    "visor": "#050608",
+    "glow": "#2196ff",
+    "core": "#e0f4ff",
+    "led": "#22c55e",
+    "danger": "#ff5d5d"
+  },
+  "states": {
+    "idle": {
+      "look": {
+        "bar": "dot",
+        "ink": "var:ink-dim"
+      }
+    },
+    "listening": {
+      "look": {
+        "wave": "bars",
+        "bar": "wave",
+        "ink": "var:accent"
+      }
+    },
+    "thinking": {
+      "look": {
+        "bar": "spinner",
+        "ink": "var:accent"
+      }
+    },
+    "acting": {
+      "look": {
+        "bar": "reticle",
+        "ink": "var:accent"
+      }
+    }
+  },
+  "actions": [
+    {
+      "id": "wake",
+      "label": "Wake the suit",
+      "when": "idle",
+      "run": "agent:wake"
+    },
+    {
+      "id": "stop",
+      "label": "Stop",
+      "when": "acting",
+      "run": "agent:stop"
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "notch-face",
+      "description": "The connected-to-notch compact face: the shallow notch-wide rounded tab with two glowing eye dots, a camera lens with a pin-point green LED and a hairline blue glow along its lower lip. It NEVER expands to the teardrop pod: `face.expand` is false, so every state (listening / thinking / acting) keeps drawing the compact tab \u2014 and the card comes alive (eyes brighten, the under-lip light becomes the downward-only mic pickup).",
+      "params": {
+        "glow": 0.7
+      }
+    },
+    {
+      "id": "transcript-ink",
+      "description": "The live transcript types itself out, one character at a time \u2014 a terminal under the notch.",
+      "params": {
+        "effect": "typewriter",
+        "charMs": 24
+      }
+    }
+  ]
+}

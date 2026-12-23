@@ -1,0 +1,44 @@
+{
+  "id": "notch-drop",
+  "name": "Notch Drop",
+  "version": "0.0.1",
+  "slot": { "width": "notch", "span": 1.0 },
+  "face": { "image": "face-expanded.png", "idle": "face-compact.png", "idleSpan": 1.077 },
+  "description": "The connected-to-notch skin — the black camera notch continues into the agent: the compact tab and the expanded teardrop pod are full-resolution artwork with their own rim lights, glossy body and visor intact; the compact tab sits notch-wide under the notch and the awake pod grows out of the notch as a liquid drop (the mask front descends from the notch with a spring and a wobble) then settles into its resting shape.",
+  "palette": {
+    "ink": "#e0f4ff",
+    "ink-dim": "#6b7c9b",
+    "accent": "#54a5ff",
+    "accent-soft": "#54a5ff33",
+    "surface": "#0a0b0f",
+    "surface-hi": "#1d1f24",
+    "rim": "#555e69",
+    "visor": "#050608",
+    "glow": "#2196ff",
+    "core": "#e0f4ff",
+    "led": "#22c55e",
+    "danger": "#ff5d5d"
+  },
+  "states": {
+    "idle": { "look": { "bar": "dot", "ink": "var:ink-dim" } },
+    "listening": { "look": { "wave": "bars", "bar": "wave", "ink": "var:accent" } },
+    "thinking": { "look": { "bar": "spinner", "ink": "var:accent" } },
+    "acting": { "look": { "bar": "reticle", "ink": "var:accent" } }
+  },
+  "actions": [
+    { "id": "wake", "label": "Wake the suit", "when": "idle", "run": "agent:wake" },
+    { "id": "stop", "label": "Stop", "when": "acting", "run": "agent:stop" }
+  ],
+  "behaviours": [
+    {
+      "id": "notch-face",
+      "description": "The connected-to-notch face: compact (idle) is the shallow notch-wide rounded tab with two glowing eye dots, a camera lens with a pin-point green LED and a hairline blue glow along its lower lip; expanded (listening / thinking / acting) is the teardrop pod hanging from the notch — a flared collar into a neck and bulb, inset glass visor with two vertical capsule eyes and a curved glowing mouth that follows the voice; no ornament, one electric-blue light. Waking, the pod grows out of the notch as a liquid drop.",
+      "params": { "glow": 0.7 }
+    },
+    {
+      "id": "transcript-ink",
+      "description": "The live transcript types itself out, one character at a time — a terminal under the notch.",
+      "params": { "effect": "typewriter", "charMs": 24 }
+    }
+  ]
+}

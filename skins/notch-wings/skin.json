@@ -1,0 +1,86 @@
+{
+  "id": "notch-wings",
+  "name": "Notch Wings",
+  "version": "0.0.1",
+  "slot": {
+    "width": "notch",
+    "span": 5.38
+  },
+  "face": {
+    "image": "face.png"
+  },
+  "description": "The connected-to-notch sky-wings design: full-resolution artwork (its own chrome, sky reflection, rim lights and cyan under-edge); the slot spans 5.38 notch widths so the shield pod is the notch's own width, and the state glow is layered on top.",
+  "palette": {
+    "ink": "#e6fbff",
+    "ink-dim": "#7f93ab",
+    "accent": "#56e1ff",
+    "accent-soft": "#56e1ff33",
+    "surface": "#060709",
+    "surface-hi": "#171a1f",
+    "chrome": "#a2c8ec",
+    "steel": "#6c7c8d",
+    "sky": "#9eb9d4",
+    "glow": "#0084ff",
+    "core": "#e6fbff",
+    "lens": "#1a1d24",
+    "danger": "#ff5d5d"
+  },
+  "states": {
+    "idle": {
+      "look": {
+        "bar": "dot",
+        "ink": "var:ink-dim"
+      }
+    },
+    "listening": {
+      "look": {
+        "wave": "bars",
+        "bar": "wave",
+        "ink": "var:accent"
+      }
+    },
+    "thinking": {
+      "look": {
+        "bar": "spinner",
+        "ink": "var:accent"
+      }
+    },
+    "acting": {
+      "look": {
+        "bar": "reticle",
+        "ink": "var:accent"
+      }
+    }
+  },
+  "actions": [
+    {
+      "id": "wake",
+      "label": "Wake the suit",
+      "when": "idle",
+      "run": "agent:wake"
+    },
+    {
+      "id": "stop",
+      "label": "Stop",
+      "when": "acting",
+      "run": "agent:stop"
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "notch-wings",
+      "description": "The sky-wings face: the notch continues down into a matte shield pod (a camera lens, two white-cyan almond eyes that widen and brighten with the voice), flanked by two single swept mirror-chrome wing blades that run flat along the top edge out to needle tips — sky-blue reflection on the wing faces, a hairline cyan underglow along the lower edge. Thinking sends a shimmer out along the wings; acting burns the eyes white-hot.",
+      "params": {
+        "glow": 0.7
+      }
+    },
+    {
+      "id": "transcript-ink",
+      "description": "The live transcript types itself out, one character at a time — a terminal under the notch.",
+      "params": {
+        "effect": "typewriter",
+        "charMs": 24
+      }
+    }
+  ]
+}

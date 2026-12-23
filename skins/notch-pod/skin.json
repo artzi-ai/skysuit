@@ -1,0 +1,41 @@
+{
+  "id": "notch-pod",
+  "name": "Notch Pod",
+  "version": "0.0.1",
+  "slot": { "width": "notch" },
+  "description": "The connected-to-notch pod — a charcoal machined cap that continues the MacBook notch down to a recessed pill visor with two inward-canted cyan eye bars and a cyan chin underglow.",
+  "palette": {
+    "ink": "#dcf8ff",
+    "ink-dim": "#6d94a3",
+    "accent": "#00d2f8",
+    "accent-soft": "#00d2f833",
+    "surface": "#050506e6",
+    "danger": "#ff453a",
+    "bezel": "#2c2e33",
+    "bezel-dark": "#14161a",
+    "visor": "#020406",
+    "seam": "#3a3d43"
+  },
+  "states": {
+    "idle": { "look": { "bar": "dot", "ink": "var:ink-dim" } },
+    "listening": { "look": { "wave": "bars", "bar": "wave", "ink": "var:accent" } },
+    "thinking": { "look": { "bar": "spinner", "ink": "var:accent" } },
+    "acting": { "look": { "bar": "reticle", "ink": "var:accent" } }
+  },
+  "actions": [
+    { "id": "wake", "label": "Wake the pod", "when": "idle", "run": "agent:wake" },
+    { "id": "stop", "label": "Stop", "when": "acting", "run": "agent:stop" }
+  ],
+  "behaviours": [
+    {
+      "id": "notch-pod",
+      "description": "A machined charcoal pod capping the notch: chamfered wings, a recessed pill visor with two inward-canted cyan eye bars (they brighten and widen with the audio level while listening, scan in thinking, burn white-hot in acting), and a cyan chin underglow.",
+      "params": { "cant": 6, "glow": 0.6, "wings": 1 }
+    },
+    {
+      "id": "transcript-ink",
+      "description": "The live transcript types itself out, one character at a time — a terminal under the notch.",
+      "params": { "effect": "typewriter", "charMs": 22 }
+    }
+  ]
+}

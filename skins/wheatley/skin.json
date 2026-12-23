@@ -1,0 +1,47 @@
+{
+  "id": "wheatley",
+  "name": "Wheatley",
+  "version": "0.0.1",
+  "description": "Wheatley — a floating white sphere with one bright blue eye and a chrome bail: it spins on its axis and bobs up and down while it thinks.",
+  "palette": {
+    "ink": "#e8f6ff",
+    "ink-dim": "#7d98ad",
+    "accent": "#3fa9ff",
+    "accent-soft": "#3fa9ff33",
+    "surface": "#0b1016",
+    "danger": "#ff453a",
+    "muted-ring": "#9e9e9e",
+    "shell": "#e9edf1",
+    "shell-shade": "#7f8a96",
+    "metal": "#9aa3ad",
+    "bezel": "#161c24",
+    "pupil": "#05080d"
+  },
+  "states": {
+    "idle": { "look": { "bar": "lens", "ink": "var:ink-dim" } },
+    "listening": { "look": { "wave": "dots", "bar": "pulse", "ink": "var:accent" } },
+    "thinking": { "look": { "bar": "spin", "ink": "var:accent" } },
+    "acting": { "look": { "bar": "lens", "ink": "var:accent" } }
+  },
+  "actions": [
+    { "id": "wake", "label": "Wake Wheatley", "when": "idle", "run": "agent:wake" },
+    { "id": "stop", "label": "Stop", "when": "acting", "run": "agent:stop" }
+  ],
+  "behaviours": [
+    {
+      "id": "wheatley-orb",
+      "description": "The floating sphere face: a white shell with one bright blue eye and a chrome bail, spinning about its vertical axis and bobbing up and down; the eye opens wide when listening, glances while thinking, and glows blue when acting.",
+      "params": { "spin": 1, "bob": 0.07, "glow": 0.6 }
+    },
+    {
+      "id": "transcript-ink",
+      "description": "The live transcript types itself out, one character at a time — a terminal under the eye.",
+      "params": { "effect": "typewriter", "charMs": 24 }
+    }
+  ],
+  "voice": {
+    "say": "Daniel",
+    "rate": 190,
+    "pitch": 58
+  }
+}

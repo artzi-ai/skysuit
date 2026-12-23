@@ -1,0 +1,93 @@
+{
+  "id": "te-lcd",
+  "name": "TE Dot-Matrix",
+  "version": "0.0.1",
+  "slot": {
+    "width": "notch"
+  },
+  "face": {
+    "image": "face-idle.png",
+    "states": {
+      "listening": "face-listening.png",
+      "thinking": "face-thinking.png",
+      "acting": "face-acting.png"
+    }
+  },
+  "description": "The Teenage-Engineering device avatar \u2014 a wide-short matte off-white pocket-radio face with a dot-matrix LCD screen (glowing amber LED dots on warm black) and a speaker grille, mic slit and signal-orange key on the right strip.",
+  "palette": {
+    "ink": "#ffe3b0",
+    "ink-dim": "#a46a24",
+    "accent": "#ff9f2e",
+    "accent-soft": "#ff9f2e33",
+    "surface": "#171614",
+    "danger": "#ff453a",
+    "shell": "#e2dfd8",
+    "shell-hi": "#f5f3ee",
+    "shell-dark": "#aaa69b",
+    "bezel": "#232220",
+    "screen": "#161513",
+    "unlit": "#38332d",
+    "screw": "#35332f",
+    "key": "#ee5d24"
+  },
+  "states": {
+    "idle": {
+      "look": {
+        "bar": "dot",
+        "ink": "var:ink-dim"
+      }
+    },
+    "listening": {
+      "look": {
+        "wave": "bars",
+        "bar": "wave",
+        "ink": "var:accent"
+      }
+    },
+    "thinking": {
+      "look": {
+        "bar": "spinner",
+        "ink": "var:accent"
+      }
+    },
+    "acting": {
+      "look": {
+        "bar": "reticle",
+        "ink": "var:accent"
+      }
+    }
+  },
+  "actions": [
+    {
+      "id": "wake",
+      "label": "Wake the device",
+      "when": "idle",
+      "run": "agent:wake"
+    },
+    {
+      "id": "stop",
+      "label": "Stop",
+      "when": "acting",
+      "run": "agent:stop"
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "te-lcd",
+      "description": "A Teenage-Engineering pocket device: a wide-short matte off-white shell with a dot-matrix LCD screen \u2014 round amber LED dots on warm black: two eye diamonds at rest, a waveform while listening, a dotted spinner ring thinking, a bracket reticle acting \u2014 and a perforated speaker grille, mic slit and orange key on the right strip.",
+      "params": {
+        "cols": 42,
+        "rows": 14,
+        "glow": 0.7
+      }
+    },
+    {
+      "id": "transcript-ink",
+      "description": "The live transcript types itself out, one character at a time \u2014 a terminal under the device.",
+      "params": {
+        "effect": "typewriter",
+        "charMs": 22
+      }
+    }
+  ]
+}
