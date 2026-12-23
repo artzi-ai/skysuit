@@ -1,0 +1,6 @@
+{
+  "id": "camera-mac",
+  "kind": "tool",
+  "entry": "./index.mjs",
+  "description": "The suit sees the room: the webcam as see-tools (camera.look · camera.presence) + a distance→lens-focus feed (the apparent size of the object in front of the camera drives the HAL lens focus, data/lens.json)."
+}
