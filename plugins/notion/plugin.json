@@ -1,0 +1,6 @@
+{
+  "id": "notion",
+  "kind": "tool",
+  "entry": "./index.mjs",
+  "description": "A thin Notion client whose shape, store and logic belong to the agent: the database's LIVE schema drives notion.schema / notion.query / notion.create / notion.update; notion.spec amends the store (database · aliases · defaults · conventions); notion.request reaches the whole Notion API; notion.logic reads and rewrites this plugin's own code."
+}
