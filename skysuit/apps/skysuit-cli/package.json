@@ -1,0 +1,28 @@
+{
+  "$comment": "@skysuit/cli — the one developer CLI (`yarn skysuit <command>`): build · dev · Mac app · iOS companion · code signing. Zero dependencies (node built-ins only). It runs from source through tsx (so `yarn install` is all it needs) and the root postinstall compiles it to dist/.",
+  "name": "@skysuit/cli",
+  "version": "0.2.27",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "skysuit": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && yarn build:listen && yarn build:host",
+    "build:listen": "esbuild ../../packages/audio/src/listen-cli.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/listen.js",
+    "build:host": "esbuild ../../packages/host/src/hostd.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/host.js --external:@openai/codex --external:fsevents",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/*.test.ts",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "~0.28.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  }
+}
