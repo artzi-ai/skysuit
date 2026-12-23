@@ -1,0 +1,76 @@
+{
+  "$comment": "Copy to config/skysuit.config.json (gitignored) and edit. Keys NEVER live here: OPENROUTER_API_KEY / GEMINI_API_KEY / OPENAI_API_KEY / ANTHROPIC_API_KEY come from the environment; the local preset needs no key. The 'preset' field picks the base the file is merged onto.",
+  "preset": "local",
+  "model": {
+    "provider": "local",
+    "model": "qwen2.5:7b-instruct",
+    "baseUrl": "http://127.0.0.1:11434/v1"
+  },
+  "identity": {
+    "name": "Skysuit",
+    "persona": "You see the screen, draw on it, and speak briefly.",
+    "skin": "default",
+    "agentSkin": "default",
+    "pronunciations": []
+  },
+  "tools": {
+    "enabled": [
+      "see",
+      "act",
+      "draw",
+      "speak",
+      "remember",
+      "handoff",
+      "feedback",
+      "update"
+    ]
+  },
+  "plugins": {
+    "enabled": [
+      "camera-mac",
+      "screen-mac"
+    ]
+  },
+  "driver": {
+    "adapter": "null"
+  },
+  "audio": {
+    "inputs": [
+      "microphone",
+      "system",
+      "media"
+    ],
+    "diarization": true,
+    "asr": {
+      "engine": "endpoint",
+      "url": "http://127.0.0.1:8001/v1/audio/transcriptions",
+      "model": "mlx-whisper"
+    }
+  },
+  "directories": {
+    "data": "./data",
+    "plugins": "./plugins",
+    "skins": "./skins"
+  },
+  "triggers": {
+    "tickMs": 30000,
+    "wakeOnSpeak": true
+  },
+  "limits": {
+    "maxTurnsPerWake": 6,
+    "contextBudgetChars": 24000
+  },
+  "memory": {
+    "file": "./data/memory.md",
+    "capChars": 8000
+  },
+  "safety": {
+    "pauseBeforeRiskyMs": 3000
+  },
+  "permissions": {
+    "screenCapture": true,
+    "accessibility": true,
+    "microphone": true,
+    "input": true
+  }
+}

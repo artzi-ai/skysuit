@@ -1,0 +1,32 @@
+{
+  "$comment": "@skysuit/config — the one config file (SkysuitConfig), defaults, and the model presets (local / OpenRouter / Gemini / OpenAI / Anthropic). Written in the shape of an agent config: model, identity+skin, tools, driver, audio inputs, directories, triggers, limits, memory, permissions.",
+  "name": "@skysuit/config",
+  "version": "0.2.27",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/*.test.ts",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@skysuit/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  }
+}
