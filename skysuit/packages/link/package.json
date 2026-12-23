@@ -1,0 +1,35 @@
+{
+  "$comment": "@skysuit/link — the suit's network door for the iPhone companion (iOS experiment, 2026-12-17): an HTTP window on the wire's state (read from <data>/transcript/live.json + timings.json + mute.json + the wire's `state`) and the device registry (the Mac host + paired phones -> <data>/devices.json).",
+  "name": "@skysuit/link",
+  "version": "0.2.27",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/*.test.ts",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@skysuit/config": "workspace:*",
+    "@skysuit/contracts": "workspace:*",
+    "@skysuit/skins": "workspace:*",
+    "@skysuit/wire": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  }
+}
